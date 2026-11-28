@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CAS27 V8</title>
+
+<style>
+
+*{box-sizing:border-box}
+
+body{
+margin:0;
+padding:15px;
+background:linear-gradient(160deg,#031b13,#103d2c);
+color:#eac66b;
+font-family:Arial,sans-serif;
+min-height:100vh;
+text-align:center;
+}
+
+main{
+max-width:600px;
+margin:auto;
+}
+
+.header{
+padding:25px 10px;
+border:1px solid #b9984f;
+border-radius:25px;
+background:#08291e;
+}
+
+h1{
+font-size:38px;
+margin:10px;
+}
+
+.moon{
+font-size:65px;
+}
+
+.stars{
+font-size:23px;
+letter-spacing:10px;
+}
+
+.subtitle{
+color:#ffffff;
+font-size:17px;
+}
+
+.grid{
+display:grid;
+grid-template-columns:repeat(2,1fr);
+gap:12px;
+margin-top:20px;
+}
+
+button,.btn{
+width:100%;
+padding:18px 8px;
+background:#124532;
+color:#eac66b;
+border:1px solid #b9984f;
+border-radius:17px;
+font-size:17px;
+font-weight:bold;
+cursor:pointer;
+text-decoration:none;
+display:block;
+}
+
+.icon{
+display:block;
+font-size:32px;
+margin-bottom:10px;
+}
+
+.special{
+background:linear-gradient(145deg,#71531b,#30240e);
+color:#ffe4a0;
+}
+
+.admin{
+margin-top:18px;
+background:#c8a653;
+color:#08291e;
+}
+
+.card{
+background:#103b2d;
+border:1px solid #b9984f;
+border-radius:20px;
+padding:15px;
+margin:15px 0;
+}
+
+img,video{
+width:100%;
+max-height:450px;
+object-fit:contain;
+border-radius:15px;
+}
+
+audio{
+width:100%;
+margin:12px 0;
+}
+
+p{
+line-height:1.8;
+}
+
+footer{
+padding:25px 0;
+font-size:13px;
+}
+
+[hidden]{
+display:none!important;
+}
+
+</style>
+</head>
+
+<body>
+
+<main>
+
+<div class="header">
+
+<div class="stars">✦ ✧ ✦</div>
+
+<div class="moon">🌙</div>
+
+<h1>CAS27 V8</h1>
+
+<h2>رمضان كريم</h2>
+
+<p class="subtitle">
+أهلاً وسهلاً بكم في مكتبة الخدمات
+</p>
+
+<p>🕌 كل عام وأنتم بخير 🕌</p>
+
+</div>
+
+<div id="menu">
+
+<div class="grid">
+
+<button class="special"
+onclick="openSection('ramadan','🌙 رمضان كريم')">
+<span class="icon">🌙</span>
+رمضان كريم
+</button>
+
+<button class="special"
+onclick="openSection('eid','🎉 عيد الفطر المبارك')">
+<span class="icon">🎉</span>
+عيد الفطر
+</button>
+
+<button onclick="openSection('apps','التطبيقات')">
+<span class="icon">📱</span>
+التطبيقات
+</button>
+
+<button onclick="openSection('shortcuts','الاختصارات')">
+<span class="icon">⚡</span>
+الاختصارات
+</button>
+
+<button onclick="openSection('images','الصور')">
+<span class="icon">🖼️</span>
+الصور
+</button>
+
+<button onclick="openSection('videos','مقاطع الفيديو')">
+<span class="icon">🎬</span>
+مقاطع الفيديو
+</button>
+
+<button onclick="openSection('audio','الصوتيات')">
+<span class="icon">🎵</span>
+الصوتيات
+</button>
+
+<button onclick="openSection('wallpapers','الخلفيات')">
+<span class="icon">🎨</span>
+الخلفيات
+</button>
+
+<button onclick="openSection('services','الخدمات')">
+<span class="icon">🏛️</span>
+الخدمات
+</button>
+
+<button onclick="openSection('government','الخدمات الحكومية')">
+<span class="icon">🇸🇦</span>
+الخدمات الحكومية
+</button>
+
+<button onclick="openSection('ringtones','نغمات iPhone')">
+<span class="icon">🔔</span>
+نغمات iPhone
+</button>
+
+<button onclick="openSection('websites','المواقع الإلكترونية')">
+<span class="icon">🌐</span>
+المواقع الإلكترونية
+</button>
+
+<button onclick="openSection('shops','المتاجر')">
+<span class="icon">🛍️</span>
+المتاجر
+</button>
+
+<button onclick="openSection('beauty','قسم السيدات')">
+<span class="icon">🌸</span>
+قسم السيدات
+</button>
+
+<button onclick="openSection('tools','الأدوات')">
+<span class="icon">🛠️</span>
+الأدوات
+</button>
+
+<button onclick="openSection('prayer','مواقيت الصلاة')">
+<span class="icon">🕌</span>
+مواقيت الصلاة
+</button>
+
+</div>
+
+<a class="btn admin"
+href="https://oixs27-admin-v7.44928bbmhn.workers.dev/">
+⚙️ إدارة الموقع
+</a>
+
+</div>
+
+<section id="content" hidden>
+
+<button onclick="goBack()">
+↩️ الرجوع للرئيسية
+</button>
+
+<h2 id="sectionTitle"></h2>
+
+<div id="items"></div>
+
+</section>
+
+<footer>
+🌙 CAS27 V8 — 2026
+<br>
+جميع الحقوق محفوظة
+</footer>
+
+</main>
+
+<script>
+
+const el=id=>document.getElementById(id);
+
+let activeRequest=0;
+
+function safeURL(value){
+
+if(!value)return "";
+
+try{
+
+const u=new URL(value,location.href);
+
+return u.protocol==="https:"?u.href:"";
+
+}catch{
+
+return "";
+
+}
+
+}
+
+async function openSection(category,title){
+
+const requestId=++activeRequest;
+
+el("menu").hidden=true;
+el("content").hidden=false;
+el("sectionTitle").textContent=title;
+el("items").textContent="جاري تحميل المحتوى...";
+
+window.scrollTo(0,0);
+
+try{
+
+const response=await fetch(
+"content/shortcuts.json?t="+Date.now(),
+{cache:"no-store"}
+);
+
+if(!response.ok){
+
+throw new Error("تعذر تحميل البيانات");
+
+}
+
+const data=await response.json();
+
+if(requestId!==activeRequest)return;
+
+const list=Array.isArray(data[category])
+?data[category]:[];
+
+el("items").replaceChildren();
+
+if(category==="ramadan"){
+
+const welcome=document.createElement("div");
+welcome.className="card";
+welcome.textContent=
+"🌙 اللهم بلغنا رمضان وأعنا على الصيام والقيام";
+
+el("items").append(welcome);
+
+}
+
+if(category==="eid"){
+
+const welcome=document.createElement("div");
+welcome.className="card";
+welcome.textContent=
+"🎉 عيد فطر مبارك، تقبل الله منا ومنكم صالح الأعمال";
+
+el("items").append(welcome);
+
+}
+
+if(!list.length){
+
+const empty=document.createElement("p");
+
+empty.textContent="قريباً إن شاء الله 🌹";
+
+el("items").append(empty);
+
+return;
+
+}
+
+list.forEach(item=>{
+
+const card=document.createElement("div");
+card.className="card";
+
+const heading=document.createElement("h3");
+
+heading.textContent=item.title||item.name||"";
+
+card.append(heading);
+
+const imageURL=safeURL(item.image);
+
+if(imageURL){
+
+const img=document.createElement("img");
+
+img.src=imageURL;
+img.loading="lazy";
+
+img.onerror=()=>{
+
+img.hidden=true;
+
+};
+
+card.append(img);
+
+}
+
+const description=document.createElement("p");
+
+description.textContent=item.description||"";
+
+card.append(description);
+
+const linkURL=safeURL(item.link);
+
+if(linkURL){
+
+const pathname=new URL(linkURL).pathname;
+
+if(/\.(mp3|m4a|wav|aac|ogg)$/i.test(pathname)){
+
+const audio=document.createElement("audio");
+
+audio.controls=true;
+audio.preload="none";
+audio.src=linkURL;
+
+card.append(audio);
+
+}
+
+if(/\.(mp4|mov|webm)$/i.test(pathname)){
+
+const video=document.createElement("video");
+
+video.controls=true;
+video.playsInline=true;
+video.preload="none";
+video.src=linkURL;
+
+card.append(video);
+
+}
+
+const link=document.createElement("a");
+
+link.className="btn";
+link.href=linkURL;
+link.target="_blank";
+link.rel="noopener noreferrer";
+link.textContent="فتح الخدمة";
+
+card.append(link);
+
+}
+
+el("items").append(card);
+
+});
+
+}catch(error){
+
+if(requestId===activeRequest){
+
+el("items").textContent="❌ "+error.message;
+
+}
+
+}
+
+}
+
+function goBack(){
+
+activeRequest++;
+
+el("items").replaceChildren();
+el("content").hidden=true;
+el("menu").hidden=false;
+
+window.scrollTo(0,0);
+
+}
+
+</script>
+
+</body>
+</html>
