@@ -1,6 +1,6 @@
 backend:
   name: github
-  repo: 44928bbmhn-dotcom/OIXS27
+  repo: 44928bbmhn-dotcom/cas27-v6
   branch: main
 
 media_folder: "images"
