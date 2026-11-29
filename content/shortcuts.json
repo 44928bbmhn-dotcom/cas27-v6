@@ -77,6 +77,12 @@
       "description": "",
       "link": "https://44928bbmhn-dotcom.github.io/cas27-v6/images/5fb36f6c-43b2-48f1-83e4-25a116c850c8.jpg",
       "image": "https://raw.githubusercontent.com/44928bbmhn-dotcom/cas27-v6/main/images/5fb36f6c-43b2-48f1-83e4-25a116c850c8.jpg"
+    },
+    {
+      "title": "🌸🌸💚💚",
+      "description": "",
+      "link": "",
+      "image": "https://44928bbmhn-dotcom.github.io/cas27-v6/uploads/310bf25d-ada4-43f3-a76d-4cd50d223b17.jpg"
     }
   ],
   "wallpapers": [
@@ -150,5 +156,17 @@
   "government": [],
   "shops": [],
   "beauty": [],
-  "tools": []
+  "tools": [],
+  "ramadan": [],
+  "eid": [],
+  "adha": [],
+  "national": [],
+  "founding": [],
+  "prayer": [],
+  "videos": [],
+  "settings": {
+    "siteName": "CAS27",
+    "year": "2026",
+    "welcome": ""
+  }
 }
