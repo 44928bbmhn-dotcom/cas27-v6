@@ -157,7 +157,14 @@
   "shops": [],
   "beauty": [],
   "tools": [],
-  "ramadan": [],
+  "ramadan": [
+    {
+      "title": "🌸",
+      "description": "",
+      "link": "",
+      "image": "https://44928bbmhn-dotcom.github.io/cas27-v6/uploads/765ad91f-0f7d-41e1-acf9-ca1508517f17.webp"
+    }
+  ],
   "eid": [],
   "adha": [],
   "national": [],
